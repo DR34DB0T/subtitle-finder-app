@@ -31,6 +31,8 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  authConfig: () => call<{ url: string; publishableKey: string }>('/api/auth-config'),
+
   status: () => call<{ demo: boolean; loggedIn: boolean }>('/api/status'),
 
   search: (q: string, type: 'all' | 'movie' | 'series') =>

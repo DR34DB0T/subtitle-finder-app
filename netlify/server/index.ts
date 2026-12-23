@@ -10,12 +10,14 @@
 //   GET  /api/seasons/:featureId         → seasons + episodes of a series
 //   GET  /api/subtitles?featureId=...    → best subtitle per language / episode
 //   POST /api/download { fileId }        → the .srt text of one subtitle
+//   GET  /api/auth-config                → public Supabase settings for the browser
 
 import { Hono, type Context } from 'hono'
 import { LANGUAGES, MAX_LANGUAGES } from '../../src/shared.ts'
 import * as real from './api.ts'
 import * as demo from './demo.ts'
 import { ApiError } from './api.ts'
+import { getAuthConfig } from './auth-config.ts'
 
 const app = new Hono()
 
@@ -86,6 +88,11 @@ app.post('/api/download', async (c) => {
   // Subtitles larger than ~2 MB are almost certainly not subtitles.
   if (result.content.length > 2_000_000) throw new ApiError('upstream', 'Subtitle file is unexpectedly large.', 502)
   return c.json(result)
+})
+
+app.get('/api/auth-config', (c) => {
+  c.header('Cache-Control', 'no-store')
+  return c.json(getAuthConfig())
 })
 
 app.notFound((c) => c.json({ error: { code: 'not_found', message: 'Unknown API route.' } }, 404))
