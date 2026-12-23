@@ -19,7 +19,20 @@
         <h1>Subtitle<span>Finder</span></h1>
         <p class="tagline">Search a film or a series. Pick languages and episodes. Get <em>one</em> tidy ZIP.</p>
       </div>
-      <div id="status" class="status" role="status">Checking connection…</div>
+      <div class="masthead-side">
+        <div class="account" aria-label="Account" role="group">
+          <div id="account-out" class="account-row" hidden>
+            <button id="open-login" class="btn ghost small" type="button">Log in</button>
+            <button id="open-register" class="btn primary small" type="button">Create account</button>
+          </div>
+          <div id="account-in" class="account-row" hidden>
+            <span class="account-user"><span class="mono">Logged in as</span> <strong id="account-email"></strong></span>
+            <button id="logout" class="btn ghost small" type="button">Log out</button>
+          </div>
+          <p id="account-msg" class="auth-msg" role="status"></p>
+        </div>
+        <div id="status" class="status" role="status">Checking connection…</div>
+      </div>
     </header>
 
     <section class="settings" aria-label="Subtitle settings">
@@ -123,6 +136,42 @@
           <button type="button" id="series-cancel" class="btn ghost">Cancel</button>
           <button type="submit" id="series-add" class="btn primary">Add to queue</button>
         </footer>
+      </form>
+    </dialog>
+
+    <dialog id="auth-dialog" class="dialog auth" aria-labelledby="auth-title">
+      <form id="auth-form" method="post" novalidate>
+        <header>
+          <span class="kicker">Account</span>
+          <h2 id="auth-title"></h2>
+          <p id="auth-intro" class="hint"></p>
+        </header>
+
+        <div id="auth-email-field" class="field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" name="email" type="email" autocomplete="username" maxlength="254" />
+        </div>
+        <div id="auth-password-field" class="field">
+          <label id="auth-password-label" for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" />
+        </div>
+        <div id="auth-confirm-field" class="field">
+          <label for="auth-confirm">Repeat password</label>
+          <input id="auth-confirm" name="confirm" type="password" autocomplete="new-password" />
+        </div>
+
+        <p id="auth-msg" class="auth-msg" role="alert"></p>
+        <button id="auth-resend" class="link-btn" type="button" hidden>Send the confirmation email again</button>
+
+        <footer>
+          <button type="button" id="auth-cancel" class="btn ghost">Close</button>
+          <button type="submit" id="auth-submit" class="btn primary"></button>
+        </footer>
+        <p id="auth-links" class="auth-links">
+          <button class="link-btn" type="button" data-auth-mode="login">Log in instead</button>
+          <button class="link-btn" type="button" data-auth-mode="register">Create an account</button>
+          <button class="link-btn" type="button" data-auth-mode="forgot">Forgot your password?</button>
+        </p>
       </form>
     </dialog>
 

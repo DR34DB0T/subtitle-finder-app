@@ -5,8 +5,10 @@
 //   • batch queue
 //   • progress display while downloader.ts runs
 //   • review list with previews, then zipper.ts builds the ZIP
+//   • accounts (log in, register, reset password) live in auth.ts
 
 import './styles.css'
+import { initAuth } from './auth.ts'
 import { api, ClientError } from './client.ts'
 import { FatalError, runQueue, type DownloadedFile, type Failure, type QueueItem } from './downloader.ts'
 import { LANGUAGES, MAX_LANGUAGES, type Season, type Title } from './shared.ts'
@@ -525,3 +527,4 @@ state.queue = state.queue.filter((q) => q && q.featureId && q.title && (q.kind =
 renderLanguages()
 renderQueue()
 loadStatus()
+initAuth()
